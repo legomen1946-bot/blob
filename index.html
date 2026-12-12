@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <div class="brand"><b>Press Review</b><span id="today"></span></div>
+    <input id="search" type="search" placeholder="Search" autocomplete="off">
+    <div class="seg" id="langs">
+      <button data-lang="" class="on">All</button><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="de">DE</button><button data-lang="it">IT</button>
+    </div>
+    <button id="refresh" class="icon" title="Refresh">↻</button>
+    <button id="add-btn" class="icon" title="Add source">+</button>
+    <button id="reset-btn" class="icon" title="Restore default sources">⟲</button>
+  </div>
+  <nav id="index"></nav>
+</header>
+
+<main>
+  <section id="latest-box" hidden>
+    <div class="sec-title"><h2>Latest</h2><small>last 48 hours, all papers</small></div>
+    <div id="latest"></div>
+    <button id="latest-more" class="more" hidden></button>
+  </section>
+  <div id="content"></div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="add-form">
+    <h3>Add a source</h3>
+    <label>Name <input name="name" required placeholder="e.g. El País"></label>
+    <label>RSS / Atom URL <input name="url" type="url" required placeholder="https://…"></label>
+    <label>Language
+      <select name="lang"><option value="">—</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option></select>
+    </label>
+    <p id="add-err" class="err"></p>
+    <div class="row"><button value="cancel" class="ghost" formnovalidate>Cancel</button><button value="ok" id="add-ok">Add</button></div>
+  </form>
+</dialog>
+
+<script src="renderer.js"></script>
+</body>
+</html>
